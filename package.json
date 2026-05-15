@@ -1,0 +1,10 @@
+{
+  "name": "meowtrap",
+  "version": "2.0.0",
+  "description": "Hex-grid BFS strategy game — trap the cat before it escapes.",
+  "scripts": {
+    "start": "npx serve . --listen 3000"
+  },
+  "keywords": ["game", "bfs", "hex-grid", "algorithm"],
+  "license": "MIT"
+}

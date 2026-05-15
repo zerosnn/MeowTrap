@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MeowTrap — BFS Hex Strategy</title>
+    <meta name="description" content="MeowTrap is a hex-grid strategy game where you trap a cat using BFS pathfinding." />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+
+      <!-- HEADER -->
+      <header class="header">
+        <div class="brand">
+          <p class="brand-eyebrow">BFS Strategy Game · DAA Project</p>
+          <h1 class="brand-title">MeowTrap</h1>
+          <p class="brand-sub">Block tiles to cut off the cat's BFS escape routes. Trap it to win.</p>
+        </div>
+        <div>
+          <p class="diff-label">Difficulty</p>
+          <div class="diff-group">
+            <button class="diff-btn" data-diff="easy">Easy</button>
+            <button class="diff-btn active" data-diff="normal">Normal</button>
+            <button class="diff-btn" data-diff="hard">Hard</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN LAYOUT -->
+      <div class="layout">
+
+        <!-- BOARD -->
+        <div class="stage">
+          <div class="board-shell">
+            <div class="board-topbar">
+              <p id="msgText" class="message-text">Setup phase: place 6 opening blocks.</p>
+              <button id="restartBtn" class="btn-ghost" type="button">↺ Restart</button>
+            </div>
+            <div class="board-wrap">
+              <div id="board" class="board" aria-label="MeowTrap game board"></div>
+              <div id="overlay" class="overlay" aria-live="polite">
+                <div class="overlay-card">
+                  <p id="ovKicker" class="overlay-kicker">Game Over</p>
+                  <h2 id="ovTitle" class="overlay-title">—</h2>
+                  <p id="ovMsg" class="overlay-msg">—</p>
+                  <button id="ovBtn" class="btn-primary" type="button">Play Again</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL -->
+        <aside class="panel">
+
+          <!-- Stats -->
+          <div class="card">
+            <p class="card-title">Game Stats</p>
+            <div class="stats-grid">
+              <div class="stat">
+                <p class="stat-label">Moves</p>
+                <p class="stat-value accent" id="sMoves">0</p>
+              </div>
+              <div class="stat">
+                <p class="stat-label">Cat Steps</p>
+                <p class="stat-value" id="sCatSteps">—</p>
+              </div>
+              <div class="stat">
+                <p class="stat-label">Path Len</p>
+                <p class="stat-value" id="sPathLen">—</p>
+              </div>
+              <div class="stat">
+                <p class="stat-label">Status</p>
+                <p class="stat-value accent" id="sStatus">Setup</p>
+              </div>
+            </div>
+            <div class="trap-bar-wrap">
+              <div class="trap-bar-label">
+                <span>Trap progress</span>
+                <span id="trapFrac">0 / 2</span>
+              </div>
+              <div class="trap-bar">
+                <div class="trap-bar-fill" id="trapFill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="card">
+            <p class="card-title">Controls</p>
+            <label class="toggle-row" for="chkSearch">
+              <span>BFS visualization</span>
+              <input id="chkSearch" type="checkbox" />
+            </label>
+            <label class="toggle-row" for="chkProtected">
+              <span>Show gate radius (debug)</span>
+              <input id="chkProtected" type="checkbox" />
+            </label>
+          </div>
+
+          <!-- How to play -->
+          <div class="card">
+            <p class="card-title">How to Play</p>
+            <ul class="how-list">
+              <li><span class="how-num">1</span><span>Place setup blocks first</span></li>
+              <li><span class="how-num">2</span><span>Each turn: click a hex to block it — the cat then moves 1 step via BFS toward the nearest gate</span></li>
+              <li><span class="how-num">3</span><span>Win by cutting ALL paths to gates for the required number of turns in a row</span></li>
+              <li><span class="how-num">4</span><span>Lose if the cat reaches a gate tile 🐱</span></li>
+            </ul>
+          </div>
+
+          <!-- Legend -->
+          <div class="card">
+            <p class="card-title">Legend</p>
+            <div class="legend">
+              <div class="legend-item">
+                <div class="legend-dot" style="background: var(--cat-color)"></div>
+                Cat (trap this!)
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: var(--gate-color); opacity: 0.7"></div>
+                Gate (cat's escape target)
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: var(--block-color)"></div>
+                Blocked tile
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: var(--path-color)"></div>
+                Cat's BFS path (toggle above)
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: var(--visited-color); border: 1px solid rgba(90,247,200,0.3)"></div>
+                BFS explored area
+              </div>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
